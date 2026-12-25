@@ -2,7 +2,9 @@
 
 Author: Ankit Guin
 
-This extension explores decentralized navigation when moves take multiple ticks and neighbor messages can arrive late or be lost. It combines local D* Lite guidance, temporal action filters, and recurrent multi-agent reinforcement learning. The original classical MAPF project remains at the repository root, preserving the project's development history.
+This directory contains the main research implementation: decentralized navigation when moves take multiple ticks and neighbor messages can arrive late or be lost. It combines local D* Lite guidance, temporal action filters, and recurrent multi-agent reinforcement learning. The original classical MAPF project remains at the repository root, preserving the project's development history.
+
+For the problem formulation, research contribution, method, benchmark summary, and limitations, start with the [main project README](../README.md). This page explains installation and execution.
 
 ## Included implementation
 
@@ -12,7 +14,7 @@ This extension explores decentralized navigation when moves take multiple ticks 
 - Curriculum training, ablation orchestration, checkpoint validation, and evaluation utilities.
 - Tests covering simulator behavior, filtering, training components, evaluation, and optional backend parity.
 
-This is research code. The filters are model-based risk estimates; they do not establish unconditional collision avoidance, completeness, or optimality. A successful synthetic example is a functionality check, not evidence of research performance. This release includes no trained weights, benchmark results, or manuscript. Full experiments require training and evaluation with the intended datasets, seeds, and settings.
+This is research code. The filters are model-based risk estimates; they do not establish unconditional collision avoidance, completeness, or optimality. A successful synthetic example is a functionality check, not evidence of research performance. This release includes no trained weights, raw benchmark result artifacts, or manuscript. The main README summarizes development-study results. Full experiments require training and evaluation with the intended datasets, seeds, and settings.
 
 ## Install and run
 
@@ -60,6 +62,8 @@ python scripts/run_confirmatory_experiments.py --stage main --runs-dir runs_v2 -
 ```
 
 `configs/` contains experiment matrices. `src/` contains the implementation, `cpp/` the optional backend, `scripts/` the experiment tools, and `tests/` the verification suite. Some internal task identifiers in comments are implementation traceability labels; they are not publication claims.
+
+The YAML matrices retain an earlier five-seed experiment plan. The reported main study used three learned-policy seeds (0, 1, 2), and retrained ablations used two (0, 1). The orchestration scripts' current defaults match those reported counts; pass explicit seed options when changing the protocol. The YAML matrices are descriptive and are not automatically loaded by those scripts.
 
 ## Public release scope
 
