@@ -23,3 +23,15 @@ Thumbs.db
 
 # Generated local logs
 *.log
+
+# Private material must not be added to this public repository
+**/manuscript/
+**/submission/
+**/literature/
+**/private/
+*Turnitin*
+*turnitin*
+*AI*check*report*
+*plag*check*
+*.pem
+*.key

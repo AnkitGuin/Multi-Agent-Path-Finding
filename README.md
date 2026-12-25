@@ -1,4 +1,19 @@
-# An Empirical Study of Coordination Strategies for Multi-Agent Pathfinding (MAPF)
+# Multi-Agent Path Finding
+
+Author: Ankit Guin
+
+This repository follows the development of a MAPF project from classical coordination algorithms to delay-aware decentralized navigation and multi-agent reinforcement learning.
+
+- **Original project:** Independent A*, prioritized planning, Conflict-Based Search, experiments, and a browser demo in the root directories.
+- **Current extension:** [Delay-aware decentralized MAPF](delay_aware_mapf/README.md), including Python/C++ simulation, temporal action filters, recurrent MAPPO training, evaluation tools, and tests.
+
+Start with the extension README for the latest implementation and a self-contained synthetic example. The original project instructions follow below. The extension is research code; this public release contains source and tests, with manuscripts, private research material, trained weights, and generated experiment outputs excluded.
+
+Validation on the release workstation: the extension suite passed 35 tests with one C++ parity test skipped because the compiled backend was unavailable. The original root suite passed 111 tests and failed three prioritized-planning tests: returned paths can leave their goal after first arrival, violating the validator's stay-at-goal convention. Those existing planner failures remain unresolved.
+
+---
+
+## Original project: An Empirical Study of Coordination Strategies for Multi-Agent Pathfinding (MAPF)
 
 An undergraduate AI research project: a working MAPF simulator, three
 coordination strategies of increasing sophistication (Independent A* →
@@ -21,7 +36,7 @@ pipeline, a statistical comparison, and an interactive browser demo.
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
-# 1. verify the implementation (113 tests, ~2 s)
+# 1. run the original implementation tests (see known failures above)
 python -m pytest tests -q
 
 # 2. interactive demo in the browser  ->  http://localhost:8000

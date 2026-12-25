@@ -1,0 +1,75 @@
+# configs/ablation_manifest.yaml (T33)
+# Each ablation specifies exact variable changed, remaining information, and whether retraining is required.
+
+ablations:
+  - id: Full_Method
+    variable_changed: none
+    retrained: true
+    label: "Ours (Delay-Aware Filter + D* Lite + AoI-GRU Actor)"
+    hypothesis: "Reference proposed configuration."
+
+  - id: Classical_Same_Filter
+    variable_changed: "Replace learned actor with Classical D* Lite gradient descent"
+    retrained: false
+    label: "Classical D* Lite + Identical Delay-Aware Filter"
+    hypothesis: "Isolates value of learned cooperative yielding/bottleneck coordination."
+
+  - id: Blind_Filter_Retrained
+    variable_changed: "filter_mode=blind, Channels 3-4 zeroed"
+    retrained: true
+    label: "Hybrid RL + Staleness-Blind Filter (Retrained)"
+    hypothesis: "Isolates age- and duration-aware temporal filtering."
+
+  - id: Uniform_Diffusion_Filter
+    variable_changed: "filter_mode=uniform (alpha=0)"
+    retrained: false
+    label: "Uniform Diffusion Predictor (alpha=0, test-time predictor ablation)"
+    hypothesis: "Tests whether intent-biased first step improves over uniform random walk."
+
+  - id: Kinematic_Predictor_Filter
+    variable_changed: "filter_mode=kinematic (no diffusion)"
+    retrained: false
+    label: "Simple Last-Intent Kinematic Predictor"
+    hypothesis: "Tests whether diffusion uncertainty beats deterministic kinematic extrapolation."
+
+  - id: SingleStep_Horizon_Diagnostic
+    variable_changed: "horizon_aware=False (t+1 only instead of [t, t+d_max])"
+    retrained: false
+    label: "1-Step Horizon Risk Diagnostic (ignores multi-tick d_max)"
+    hypothesis: "Quantifies multi-tick violation exposure missed by single-tick filtering."
+
+  - id: Union_Risk_Aggregation
+    variable_changed: "risk_agg=union (min(1, sum p_ij)) instead of noisy_or"
+    retrained: false
+    label: "Union-Bound Risk Aggregation (conservative dependence)"
+    hypothesis: "Quantifies sensitivity to independence vs conservative union aggregation."
+
+  - id: No_DStar_Retrained
+    variable_changed: "zero_dstar_channel=True (Channel 2 zeroed consistently)"
+    retrained: true
+    label: "w/o D* Lite Guidance (Retrained)"
+    hypothesis: "Isolates incremental global replanner contribution on unknown maps."
+
+  - id: No_AoI_Actor_Retrained
+    variable_changed: "zero_aoi_features=True (obs_nbr cols 8-9 zeroed; filter still aware)"
+    retrained: true
+    label: "w/o Actor AoI Features (Actor-Feature Ablation Only, Retrained)"
+    hypothesis: "Isolates explicit actor AoI/EMA input while keeping filter identical (mask/belief still reflects age)."
+
+  - id: No_GRU_MLP_Retrained
+    variable_changed: "use_gru=False (capacity-matched 2-layer MLP)"
+    retrained: true
+    label: "w/o GRU (Capacity-Matched Feed-Forward MLP, Retrained)"
+    hypothesis: "Isolates recurrent memory under bursty packet loss."
+
+  - id: No_Unsafe_Penalties_Retrained
+    variable_changed: "lambda_unsafe=0.0, unsafe_aux_coef=0.0"
+    retrained: true
+    label: "w/o Unsafe-Mass Penalty & Aux Loss (Retrained)"
+    hypothesis: "Tests whether aligning raw actor logits with the filter reduces interventions/violations."
+
+  - id: Selective_Comm_Sweep
+    variable_changed: "use_comm_head=True, lambda_comm in {0.0, 0.005, 0.02, 0.05} vs periodic/event-triggered classical"
+    retrained: true
+    label: "Cost-Regularized Selective Broadcast Trigger"
+    hypothesis: "Evaluates measured bytes/agent-tick vs collision-free completion frontier (T35)."

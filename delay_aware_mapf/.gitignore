@@ -1,0 +1,31 @@
+# Local datasets and generated artifacts
+maps/
+runs*/
+results*/
+diagnostics/
+build/
+*.pt
+*.pth
+*.ckpt
+*.so
+*.pyd
+*.dll
+*.o
+*.obj
+*.npy
+*.npz
+
+# Private research material
+manuscript/
+submission/
+literature/
+references/
+private/
+*.pdf
+*.tex
+*.bib
+*.aux
+*.bbl
+*.blg
+*.out
+*.docx

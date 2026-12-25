@@ -1,0 +1,82 @@
+# configs/baseline_matrix.yaml (T32)
+# Frozen baseline comparison matrix isolating filter vs predictor vs learned coordination.
+# Information Tier 1: Strictly decentralized legal execution (M_i, D* Lite, last_rx, ego prop).
+# Information Tier 2: Offline full-information reference & mathematical lower bounds.
+
+baselines:
+  - id: Classical_DStar_Blind
+    tier: 1_decentralized
+    controller: classical_dstar
+    filter_mode: blind
+    question: "What does ignoring packet staleness cost on a classical replanner?"
+    fairness_note: "Same legal M_i(t), D* Lite, and received packet stream."
+
+  - id: Classical_DStar_Aware
+    tier: 1_decentralized
+    controller: classical_dstar
+    filter_mode: aware
+    question: "Is learned RL coordination necessary beyond our delay- and duration-aware temporal risk filter?"
+    fairness_note: "IDENTICAL predictor, risk threshold eta, alpha, horizon [t,t+d_max], and fallback as Ours."
+
+  - id: Classical_DStar_Kinematic
+    tier: 1_decentralized
+    controller: classical_dstar
+    filter_mode: kinematic
+    question: "Does diffused temporal belief outperform a simple last-intent kinematic predictor?"
+    fairness_note: "Matched information and runtime budget."
+
+  - id: Classical_DStar_HardFRS
+    tier: 1_decentralized
+    controller: classical_dstar
+    filter_mode: hard_frs
+    question: "What is the throughput/infeasibility cost of conservative worst-case T-FRS blocking?"
+    fairness_note: "Honest infeasibility logging; never mislabeled hard-safe under empty sets."
+
+  - id: Classical_Priority_Aware
+    tier: 1_decentralized
+    controller: classical_priority_coord
+    filter_mode: aware
+    question: "Does learned MARL outperform a stronger classical temporal coordination & persistent-wait yielding heuristic?"
+    fairness_note: "Strictly decentralized legal inputs; inspired by PIBT persistent priority adapted to single-round lossy comm."
+
+  - id: Pure_MARL_Unshielded
+    tier: 1_decentralized
+    controller: mappo_recurrent
+    mode: pure_marl
+    filter_mode: none
+    train_seeds: [0, 1, 2, 3, 4]
+    question: "What does action risk filtering add over penalty-trained unshielded MARL?"
+    fairness_note: "Channels 3-4 zeroed consistently in train/val/eval via UnifiedRLPolicyAdapter."
+
+  - id: Hybrid_RL_Blind
+    tier: 1_decentralized
+    controller: mappo_recurrent
+    mode: blind_shield
+    filter_mode: blind
+    train_seeds: [0, 1, 2, 3, 4]
+    question: "What is gained by age- and duration-aware filtering on a matched learned backbone?"
+    fairness_note: "Independently trained with blind filter; Channels 3-4 zeroed consistently."
+
+  - id: Adapted_WhenToSwitch
+    tier: 1_decentralized
+    controller: adapted_when_to_switch
+    mode: aware_shield
+    filter_mode: aware
+    train_seeds: [0, 1, 2, 3, 4]
+    question: "How does continuous RL+D* fusion compare to an adapted When-to-Switch (Skrynnik et al. 2024) hybrid switcher?"
+    fairness_note: "Documented adaptation: D* Lite planner branch + trained RL branch + distance/risk switch trigger; clearly labeled as adapted, not original synchronous zero-comm code."
+
+  - id: Ours_RL_DelayAware
+    tier: 1_decentralized
+    controller: mappo_recurrent
+    mode: aware_shield
+    filter_mode: aware
+    train_seeds: [0, 1, 2, 3, 4]
+    question: "Full proposed 3-layer Delay-Aware Risk-Filtered Hybrid MAPF."
+    fairness_note: "5 independent training seeds; checkpoints selected strictly on validation."
+
+  - id: FullMap_Reference_and_Bounds
+    tier: 2_full_information_offline
+    controller: prioritized_spacetime_astar_plus_lb
+    question: "How far are decentralized unknown-map asynchronous costs from exact lower bounds and unit-duration full-map feasible references?"
+    fairness_note: "Reported separately as single_agent_lb_soc, duration_aware_lb_soc, and ref_unit_feasible_soc (never called optimal oracle)."
